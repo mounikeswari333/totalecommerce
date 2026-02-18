@@ -85,7 +85,16 @@ const ProductList = () => {
       }
     };
     load();
-  }, [filters, page]);
+
+    // Real-time product updates: Poll every 30 seconds when not using dummy data
+    if (!usingDummy) {
+      const intervalId = setInterval(() => {
+        load();
+      }, 30000); // 30 seconds
+
+      return () => clearInterval(intervalId);
+    }
+  }, [filters, page, usingDummy]);
 
   const handleAdd = async (product) => {
     await addToCart(product, 1);

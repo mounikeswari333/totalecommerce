@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
+import Testimonials from "./components/Testimonials/Testimonials";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute/AdminRoute";
 import Home from "./pages/Home/Home";
@@ -117,6 +118,7 @@ const App = () => {
           </Routes>
         </AnimatePresence>
       </main>
+      <Testimonials />
       <Footer />
     </div>
   );

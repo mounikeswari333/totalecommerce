@@ -3,6 +3,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { useTheme } from "../../context/ThemeContext";
+import { CgProfile } from "react-icons/cg";
 import "./Navbar.css";
 
 const Navbar = () => {
@@ -37,9 +38,14 @@ const Navbar = () => {
           {theme === "dark" ? "Light" : "Dark"}
         </button>
         {user && (
-          <button type="button" className="navbar-logout" onClick={logout}>
-            Logout
-          </button>
+          <>
+            <Link to="/profile" className="navbar-profile-icon" title="Profile">
+              <CgProfile />
+            </Link>
+            <button type="button" className="navbar-logout" onClick={logout}>
+              Logout
+            </button>
+          </>
         )}
       </div>
     </header>
