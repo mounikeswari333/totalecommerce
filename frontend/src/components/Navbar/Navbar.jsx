@@ -22,11 +22,7 @@ const Navbar = () => {
         <NavLink to="/wishlist">Wishlist ({wishlistCount})</NavLink>
         <NavLink to="/cart">Cart ({cartCount})</NavLink>
         {user && <NavLink to="/orders">My Orders</NavLink>}
-        {user ? (
-          <NavLink to="/profile">Profile</NavLink>
-        ) : (
-          <NavLink to="/login">Login</NavLink>
-        )}
+        {!user && <NavLink to="/login">Login</NavLink>}
         {user?.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
       </nav>
       <div className="navbar-actions">

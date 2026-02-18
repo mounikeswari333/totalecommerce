@@ -10,7 +10,6 @@ import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import useToast from "../../hooks/useToast";
 import dummyProducts from "../../data/dummyProducts";
-import homeVideos from "../../data/homeVideos";
 import "./Home.css";
 
 const Home = () => {
@@ -103,20 +102,6 @@ const Home = () => {
               ))}
             </div>
           )}
-        </section>
-        <section className="home-videos">
-          <div className="home-section-header">
-            <h2>NovaCart in motion</h2>
-            <p>Quick looks at the lifestyle behind every drop.</p>
-          </div>
-          <div className="home-video-grid">
-            {homeVideos.map((video) => (
-              <div key={video.id} className="home-video-card">
-                <img src={video.url} alt={video.title} loading="lazy" />
-                <div className="home-video-title">{video.title}</div>
-              </div>
-            ))}
-          </div>
         </section>
         <Toast message={message} />
       </div>
